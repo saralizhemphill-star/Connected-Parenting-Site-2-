@@ -1,0 +1,700 @@
+{
+  "name": "connected-parenting",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.263.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.5"
+  }
+}
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connected Parenting — Evidence-Based Online Parenting Course</title>
+    <meta name="description" content="An 8-module online course with practical, research-backed strategies to understand your child's behavior, communicate with confidence, and build a relationship that lasts." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import ConnectedParenting from './ConnectedParenting.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <ConnectedParenting />
+  </React.StrictMode>,
+)
+
+// ============================================================
+//  CONNECTED PARENTING — SITE CONTENT
+// ============================================================
+//  Edit this file to update your website content.
+//  After saving, push to GitHub and Vercel will auto-deploy.
+//
+//  Tips:
+//   - Keep text inside the "quotes"
+//   - Don't remove commas between items
+//   - true/false controls free-preview modules
+// ============================================================
+
+
+// ---------- SITE INFO ----------
+export const SITE = {
+  name: "Connected Parenting",
+  tagline: "Evidence-Based · Led by a Licensed Professional",
+  heroHeadline1: "Stop the power struggles.",
+  heroHeadline2: "Start connecting.",
+  heroDescription:
+    "An 8-module online course that gives you practical, research-backed strategies to understand your child's behavior, communicate with confidence, and build a relationship that lasts.",
+  enrolledCount: "500+ parents enrolled",
+  rating: "4.9/5 rating",
+  guarantee: "30-day guarantee",
+  copyright: "© 2026 Connected Parenting. All rights reserved. This course is for educational purposes and does not replace professional therapy.",
+};
+
+
+// ---------- PAIN POINTS (the "Does this sound familiar?" section) ----------
+export const PAIN_POINTS = {
+  heading: "Does this sound familiar?",
+  subheading: "You're not a bad parent. You're a good parent in a hard situation without the right tools.",
+  closingLine: "There's a better way — and it starts with understanding, not punishment.",
+  items: [
+    "You dread the evening routine because it always ends in a battle",
+    "You've tried everything — rewards, time-outs, yelling — and nothing sticks",
+    "You and your partner can't agree on how to handle behavior",
+    "You feel guilty, exhausted, and like you're failing at this",
+    "Your child's big emotions leave you feeling helpless",
+    "You want to break cycles from your own childhood but don't know how",
+  ],
+};
+
+
+// ---------- COURSE MODULES ----------
+// Set free: true to make a module available as a free preview
+export const MODULES = [
+  {
+    id: 1,
+    title: "Understanding Your Child",
+    desc: "Child development stages, temperament types, why kids 'misbehave,' and the brain science of behavior.",
+    lessons: ["The Developing Brain", "Temperament & Personality", "Decoding Misbehavior", "Age-Appropriate Expectations"],
+    icon: "🧒",
+    free: true,
+  },
+  {
+    id: 2,
+    title: "Understanding Your Parenting Style",
+    desc: "Four parenting styles, self-assessment, and how your own upbringing shapes your approach.",
+    lessons: ["The Four Styles", "Your Parenting Self-Assessment", "Breaking Generational Patterns", "Finding Your Authentic Style"],
+    icon: "🪞",
+    free: true,
+  },
+  {
+    id: 3,
+    title: "Building the Parent-Child Bond",
+    desc: "Quality time techniques, active listening, play-based connection, and repairing ruptures.",
+    lessons: ["The Power of Connection", "Active Listening Skills", "Play-Based Bonding", "Repairing After Conflict"],
+    icon: "💛",
+    free: false,
+  },
+  {
+    id: 4,
+    title: "Positive Communication",
+    desc: "Emotion coaching, validating feelings, replacing criticism with encouragement.",
+    lessons: ["Emotion Coaching 101", "Validation Techniques", "Encouragement vs. Praise", "Age-Appropriate Conversations"],
+    icon: "💬",
+    free: false,
+  },
+  {
+    id: 5,
+    title: "Setting Boundaries with Empathy",
+    desc: "Clear expectations, natural vs. logical consequences, saying no without guilt.",
+    lessons: ["Why Boundaries Matter", "Natural vs. Logical Consequences", "Saying No with Love", "Consistency Strategies"],
+    icon: "🛡️",
+    free: false,
+  },
+  {
+    id: 6,
+    title: "Managing Difficult Behavior",
+    desc: "Tantrums, defiance, aggression, de-escalation techniques, and behavior plans.",
+    lessons: ["Understanding Tantrums", "De-escalation Techniques", "Creating Behavior Plans", "When to Seek Help"],
+    icon: "🌊",
+    free: false,
+  },
+  {
+    id: 7,
+    title: "Co-Parenting & Family Dynamics",
+    desc: "Aligning approaches, blended families, sibling rivalry, and screen-time agreements.",
+    lessons: ["Getting on the Same Page", "Blended Family Strategies", "Sibling Rivalry Solutions", "Screen Time Agreements"],
+    icon: "👨‍👩‍👧‍👦",
+    free: false,
+  },
+  {
+    id: 8,
+    title: "Sustaining the Change",
+    desc: "Building resilience, self-care for parents, creating a family mission, and your growth plan.",
+    lessons: ["Resilience for the Whole Family", "Parental Self-Care", "Your Family Mission", "Long-Term Growth Plan"],
+    icon: "🌱",
+    free: false,
+  },
+];
+
+
+// ---------- TESTIMONIALS ----------
+export const TESTIMONIALS = [
+  {
+    name: "Sarah M.",
+    role: "Mom of 3",
+    text: "This course completely changed how I respond to my kids. I went from yelling every night to actually enjoying bedtime. The boundary-setting module alone was worth it.",
+    stars: 5,
+    img: "SM",
+  },
+  {
+    name: "David R.",
+    role: "Father of twins",
+    text: "As a dad who grew up with authoritarian parents, I didn't have a model for being firm AND kind. This course gave me that framework. My relationship with my kids has never been better.",
+    stars: 5,
+    img: "DR",
+  },
+  {
+    name: "Priya K.",
+    role: "Mom & teacher",
+    text: "I'm a teacher and thought I knew it all about kids. Turns out parenting your own is a different game. The emotion coaching techniques were a game-changer for our home.",
+    stars: 5,
+    img: "PK",
+  },
+];
+
+
+// ---------- PRICING ----------
+// highlight: true adds the "Most Popular" badge
+export const PRICING = [
+  {
+    tier: "Self-Paced",
+    price: 197,
+    period: "one-time",
+    features: [
+      "All 8 video modules",
+      "Downloadable worksheets",
+      "Quizzes & self-assessments",
+      "Community forum access",
+      "Certificate of completion",
+    ],
+    highlight: false,
+    cta: "Get Started",
+  },
+  {
+    tier: "Group Coaching",
+    price: 497,
+    period: "one-time",
+    features: [
+      "Everything in Self-Paced",
+      "6 weekly live Q&A sessions",
+      "Private group chat",
+      "Bonus resource library",
+      "Accountability partner matching",
+    ],
+    highlight: true,
+    cta: "Join the Next Cohort",
+    installmentNote: "or 3 payments of $179",
+  },
+  {
+    tier: "VIP Coaching",
+    price: 997,
+    period: "one-time",
+    features: [
+      "Everything in Group Coaching",
+      "3 private 1-on-1 sessions",
+      "Personalized parenting plan",
+      "Priority email support",
+      "Lifetime course updates",
+    ],
+    highlight: false,
+    cta: "Apply Now",
+  },
+];
+
+
+// ---------- FAQ ----------
+export const FAQ = [
+  {
+    q: "How long do I have access to the course?",
+    a: "You get lifetime access. Once you enroll, the course materials are yours to revisit as many times as you need — even years from now as your children grow.",
+  },
+  {
+    q: "What ages does this course cover?",
+    a: "The Connected Parenting course is designed primarily for parents of children ages 2–12. The principles apply broadly, but the specific strategies and examples focus on this age range.",
+  },
+  {
+    q: "Is this just for moms, or can dads take it too?",
+    a: "This course is for ALL parents and caregivers — moms, dads, grandparents, foster parents, stepparents, and anyone raising children. The strategies work regardless of who's applying them.",
+  },
+  {
+    q: "What if the course isn't right for me?",
+    a: "We offer a 30-day money-back guarantee. If you complete the first two modules and don't feel the course is helping, we'll refund your full purchase price — no questions asked.",
+  },
+  {
+    q: "Can I get a certificate for court-ordered parenting education?",
+    a: "Yes. Upon completing all 8 modules and passing the final assessment, you'll receive a certificate of completion from a licensed professional that is accepted by most family courts.",
+  },
+];
+
+
+// ---------- INSTRUCTOR BIO ----------
+export const INSTRUCTOR = {
+  initial: "L",
+  heading: "Meet Your Instructor",
+  title: "Licensed Professional & Educator",
+  bio: "With years of experience working with families in clinical and educational settings, I've seen firsthand what works — and what doesn't. This course distills the most effective, evidence-based strategies into practical tools that real parents can use every day. My mission is to help you feel confident, connected, and equipped to raise resilient kids.",
+  credentials: ["Licensed Professional", "Certified Educator", "500+ Families Helped"],
+};
+
+
+// ---------- LEAD MAGNET / EMAIL CAPTURE ----------
+export const LEAD_MAGNET = {
+  heading: "Not ready to enroll? Start with a free guide.",
+  description: "Download \"5 Phrases That Stop Tantrums\" — a free, printable cheat sheet with scripts you can use tonight.",
+  successMessage: "Check your inbox! Your free guide is on its way.",
+  buttonText: "Send Me the Guide",
+};
+
+import { useState } from "react";
+import { Heart, BookOpen, Users, CheckCircle, Star, Play, Lock, ChevronDown, ChevronUp, ArrowRight, Mail, Shield, Award, Clock, MessageCircle, Menu, X } from "lucide-react";
+import { SITE, PAIN_POINTS, MODULES, TESTIMONIALS, PRICING, FAQ, INSTRUCTOR, LEAD_MAGNET } from "./content.js";
+
+function Avatar({ initials, size = "md" }) {
+  const sizes = { sm: "w-8 h-8 text-xs", md: "w-12 h-12 text-sm", lg: "w-16 h-16 text-lg" };
+  return <div className={`${sizes[size]} rounded-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center text-white font-bold`}>{initials}</div>;
+}
+
+function Stars({ count }) {
+  return <div className="flex gap-0.5">{Array.from({ length: count }, (_, i) => <Star key={i} size={14} className="fill-amber-400 text-amber-400" />)}</div>;
+}
+
+export default function ConnectedParenting() {
+  const [page, setPage] = useState("home");
+  const [activeModule, setActiveModule] = useState(null);
+  const [activeLesson, setActiveLesson] = useState(null);
+  const [openFaq, setOpenFaq] = useState(null);
+  const [email, setEmail] = useState("");
+  const [mobileMenu, setMobileMenu] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const scrollTo = (id) => {
+    setPage("home");
+    setMobileMenu(false);
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 100);
+  };
+
+  // ===== LESSON VIEWER =====
+  if (page === "lesson" && activeModule && activeLesson !== null) {
+    const mod = MODULES[activeModule - 1];
+    const lesson = mod.lessons[activeLesson];
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <nav className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+          <button onClick={() => { setPage("course"); setActiveLesson(null); }} className="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1 text-sm">
+            ← Back to Module
+          </button>
+          <span className="text-sm text-gray-500">Module {mod.id} · Lesson {activeLesson + 1} of {mod.lessons.length}</span>
+        </nav>
+        <div className="max-w-4xl mx-auto px-4 py-8">
+          <div className="bg-gray-900 rounded-2xl aspect-video flex items-center justify-center mb-8 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-teal-900/30 to-gray-900"></div>
+            <div className="relative text-center">
+              <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4 hover:bg-white/30 cursor-pointer transition-all hover:scale-110">
+                <Play size={36} className="text-white ml-1" />
+              </div>
+              <p className="text-white/80 text-sm">Click to play video lesson</p>
+            </div>
+          </div>
+          <h1 className="text-2xl font-bold text-gray-900 mb-2">{lesson}</h1>
+          <p className="text-gray-500 mb-6 flex items-center gap-4">
+            <span className="flex items-center gap-1"><Clock size={14} /> 18 min</span>
+            <span className="flex items-center gap-1"><BookOpen size={14} /> Worksheet included</span>
+          </p>
+          <div className="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+            <h3 className="font-semibold text-gray-900 mb-3">Lesson Overview</h3>
+            <p className="text-gray-600 leading-relaxed mb-4">In this lesson, you'll learn practical strategies grounded in research that you can apply immediately with your children. Each concept is paired with real-world examples and a take-home exercise to help you practice.</p>
+            <h3 className="font-semibold text-gray-900 mb-3">Key Takeaways</h3>
+            <ul className="space-y-2">
+              {["Understand the core concept and why it matters", "Learn 2–3 specific techniques to try this week", "Identify patterns in your current approach", "Complete the reflection worksheet"].map((item, i) => (
+                <li key={i} className="flex items-start gap-2 text-gray-600"><CheckCircle size={16} className="text-teal-500 mt-0.5 shrink-0" />{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex justify-between">
+            <button disabled={activeLesson === 0} onClick={() => setActiveLesson(activeLesson - 1)} className="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-30 disabled:cursor-not-allowed text-sm">← Previous Lesson</button>
+            <button disabled={activeLesson === mod.lessons.length - 1} onClick={() => setActiveLesson(activeLesson + 1)} className="px-4 py-2 rounded-lg bg-teal-600 text-white hover:bg-teal-700 disabled:opacity-30 disabled:cursor-not-allowed text-sm">Next Lesson →</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ===== COURSE DASHBOARD =====
+  if (page === "course") {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <nav className="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+          <button onClick={() => setPage("home")} className="text-teal-600 hover:text-teal-700 font-medium flex items-center gap-1 text-sm">← Back to Home</button>
+          <span className="font-semibold text-gray-800 text-sm">My Course</span>
+          <Avatar initials="You" size="sm" />
+        </nav>
+        <div className="max-w-4xl mx-auto px-4 py-8">
+          <h1 className="text-2xl font-bold text-gray-900 mb-1">{SITE.name}</h1>
+          <p className="text-gray-500 mb-6">8 modules · 32 lessons · Your pace, your journey</p>
+          <div className="bg-white rounded-xl border border-gray-200 p-4 mb-8">
+            <div className="flex justify-between text-sm text-gray-600 mb-2"><span>Your Progress</span><span>25% Complete</span></div>
+            <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-gradient-to-r from-teal-400 to-teal-600 rounded-full" style={{ width: "25%" }}></div></div>
+          </div>
+          <div className="space-y-4">
+            {MODULES.map((mod) => (
+              <div key={mod.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                <button onClick={() => setActiveModule(activeModule === mod.id ? null : mod.id)} className="w-full px-5 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <span className="text-2xl">{mod.icon}</span>
+                    <div className="text-left">
+                      <p className="font-semibold text-gray-900 text-sm">Module {mod.id}: {mod.title}</p>
+                      <p className="text-xs text-gray-500 mt-0.5">{mod.lessons.length} lessons · {mod.free ? "Free preview" : "Enrolled"}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {mod.id <= 2 && <span className="text-xs bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full font-medium">Completed</span>}
+                    {activeModule === mod.id ? <ChevronUp size={18} className="text-gray-400" /> : <ChevronDown size={18} className="text-gray-400" />}
+                  </div>
+                </button>
+                {activeModule === mod.id && (
+                  <div className="border-t border-gray-100 px-5 py-3 space-y-1 bg-gray-50">
+                    {mod.lessons.map((lesson, li) => (
+                      <button key={li} onClick={() => { setActiveLesson(li); setPage("lesson"); }} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white transition-colors text-left">
+                        {mod.id <= 2 ? <CheckCircle size={16} className="text-teal-500 shrink-0" /> : mod.free ? <Play size={16} className="text-teal-500 shrink-0" /> : <Lock size={16} className="text-gray-300 shrink-0" />}
+                        <span className="text-sm text-gray-700">{lesson}</span>
+                        <span className="ml-auto text-xs text-gray-400">18 min</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ===== HOME / LANDING PAGE =====
+  return (
+    <div className="min-h-screen bg-white">
+      {/* NAV */}
+      <nav className="bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollTo("hero")}>
+            <Heart className="text-teal-600" size={22} />
+            <span className="font-bold text-gray-900">{SITE.name}</span>
+          </div>
+          <div className="hidden md:flex items-center gap-6 text-sm text-gray-600">
+            <button onClick={() => scrollTo("modules")} className="hover:text-teal-600 transition-colors">Curriculum</button>
+            <button onClick={() => scrollTo("testimonials")} className="hover:text-teal-600 transition-colors">Stories</button>
+            <button onClick={() => scrollTo("pricing")} className="hover:text-teal-600 transition-colors">Pricing</button>
+            <button onClick={() => scrollTo("faq")} className="hover:text-teal-600 transition-colors">FAQ</button>
+            <button onClick={() => setPage("course")} className="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors font-medium">My Course</button>
+          </div>
+          <button className="md:hidden" onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? <X size={22} /> : <Menu size={22} />}</button>
+        </div>
+        {mobileMenu && (
+          <div className="md:hidden border-t border-gray-100 px-4 py-3 space-y-3 bg-white">
+            <button onClick={() => scrollTo("modules")} className="block text-gray-600 text-sm">Curriculum</button>
+            <button onClick={() => scrollTo("testimonials")} className="block text-gray-600 text-sm">Stories</button>
+            <button onClick={() => scrollTo("pricing")} className="block text-gray-600 text-sm">Pricing</button>
+            <button onClick={() => scrollTo("faq")} className="block text-gray-600 text-sm">FAQ</button>
+            <button onClick={() => { setPage("course"); setMobileMenu(false); }} className="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm w-full">My Course</button>
+          </div>
+        )}
+      </nav>
+
+      {/* HERO */}
+      <section id="hero" className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-teal-50 via-white to-amber-50"></div>
+        <div className="relative max-w-6xl mx-auto px-4 py-16 md:py-24">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 bg-teal-100 text-teal-700 px-3 py-1 rounded-full text-xs font-medium mb-6">
+              <Award size={12} /> {SITE.tagline}
+            </div>
+            <h1 className="text-3xl md:text-5xl font-bold text-gray-900 leading-tight mb-4">
+              {SITE.heroHeadline1}<br />
+              <span className="text-teal-600">{SITE.heroHeadline2}</span>
+            </h1>
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed">{SITE.heroDescription}</p>
+            <div className="flex flex-wrap gap-3">
+              <button onClick={() => scrollTo("pricing")} className="bg-teal-600 text-white px-6 py-3 rounded-xl hover:bg-teal-700 transition-all hover:shadow-lg font-medium flex items-center gap-2">
+                Enroll Now <ArrowRight size={16} />
+              </button>
+              <button onClick={() => setPage("course")} className="border border-gray-300 text-gray-700 px-6 py-3 rounded-xl hover:bg-gray-50 transition-colors font-medium flex items-center gap-2">
+                <Play size={16} /> Preview Free Modules
+              </button>
+            </div>
+            <div className="flex items-center gap-6 mt-8 text-sm text-gray-500">
+              <span className="flex items-center gap-1"><Users size={14} /> {SITE.enrolledCount}</span>
+              <span className="flex items-center gap-1"><Star size={14} className="text-amber-400 fill-amber-400" /> {SITE.rating}</span>
+              <span className="flex items-center gap-1"><Shield size={14} /> {SITE.guarantee}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRUST BAR */}
+      <section className="bg-gray-50 border-y border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 py-6 flex flex-wrap justify-center gap-8 text-center">
+          {[
+            { icon: <BookOpen size={20} />, label: "8 Modules, 32 Lessons" },
+            { icon: <Clock size={20} />, label: "Self-Paced Learning" },
+            { icon: <MessageCircle size={20} />, label: "Community Support" },
+            { icon: <Award size={20} />, label: "Certificate Included" },
+            { icon: <Shield size={20} />, label: "30-Day Money Back" },
+          ].map((item, i) => (
+            <div key={i} className="flex items-center gap-2 text-gray-600 text-sm">
+              <span className="text-teal-600">{item.icon}</span>
+              {item.label}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PAIN POINTS */}
+      <section className="max-w-6xl mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">{PAIN_POINTS.heading}</h2>
+          <p className="text-gray-500 max-w-xl mx-auto">{PAIN_POINTS.subheading}</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+          {PAIN_POINTS.items.map((pain, i) => (
+            <div key={i} className="flex items-start gap-3 bg-amber-50 rounded-xl px-4 py-3">
+              <span className="text-amber-500 mt-0.5 shrink-0">✦</span>
+              <p className="text-gray-700 text-sm">{pain}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-center mt-8 text-teal-600 font-medium">{PAIN_POINTS.closingLine}</p>
+      </section>
+
+      {/* MODULES */}
+      <section id="modules" className="bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">What You'll Learn</h2>
+            <p className="text-gray-500 max-w-xl mx-auto">8 carefully designed modules that take you from understanding the "why" behind behavior to confidently handling any parenting challenge.</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-4">
+            {MODULES.map((mod) => (
+              <div key={mod.id} className="bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-3">
+                  <span className="text-2xl">{mod.icon}</span>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold text-gray-900 text-sm">Module {mod.id}: {mod.title}</h3>
+                      {mod.free && <span className="text-xs bg-teal-100 text-teal-700 px-2 py-0.5 rounded-full">Free</span>}
+                    </div>
+                    <p className="text-gray-500 text-xs leading-relaxed mb-3">{mod.desc}</p>
+                    <div className="flex flex-wrap gap-1">
+                      {mod.lessons.map((l, li) => (
+                        <span key={li} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">{l}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT INSTRUCTOR */}
+      <section className="max-w-6xl mx-auto px-4 py-16">
+        <div className="bg-gradient-to-br from-teal-50 to-white rounded-2xl border border-teal-100 p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+          <div className="w-28 h-28 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center text-white text-3xl font-bold shrink-0">{INSTRUCTOR.initial}</div>
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">{INSTRUCTOR.heading}</h2>
+            <p className="text-teal-600 font-medium text-sm mb-3">{INSTRUCTOR.title}</p>
+            <p className="text-gray-600 leading-relaxed text-sm mb-4">{INSTRUCTOR.bio}</p>
+            <div className="flex gap-4 text-xs text-gray-500">
+              {INSTRUCTOR.credentials.map((cred, i) => (
+                <span key={i} className="flex items-center gap-1">
+                  {[<Award size={12} className="text-teal-500" />, <BookOpen size={12} className="text-teal-500" />, <Users size={12} className="text-teal-500" />][i]}
+                  {cred}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section id="testimonials" className="bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">What Parents Are Saying</h2>
+            <p className="text-gray-500">Real stories from real families.</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {TESTIMONIALS.map((t, i) => (
+              <div key={i} className="bg-white rounded-xl border border-gray-200 p-6">
+                <Stars count={t.stars} />
+                <p className="text-gray-600 text-sm mt-3 mb-4 leading-relaxed italic">"{t.text}"</p>
+                <div className="flex items-center gap-3 border-t border-gray-100 pt-3">
+                  <Avatar initials={t.img} size="sm" />
+                  <div>
+                    <p className="font-semibold text-gray-900 text-sm">{t.name}</p>
+                    <p className="text-gray-400 text-xs">{t.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section id="pricing" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="text-center mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Choose Your Path</h2>
+          <p className="text-gray-500 max-w-xl mx-auto">Every tier includes lifetime access and our 30-day money-back guarantee.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {PRICING.map((plan, i) => (
+            <div key={i} className={`rounded-2xl border-2 p-6 relative ${plan.highlight ? "border-teal-500 bg-teal-50/50 shadow-lg" : "border-gray-200 bg-white"}`}>
+              {plan.highlight && <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-600 text-white text-xs px-3 py-1 rounded-full font-medium">Most Popular</div>}
+              <h3 className="font-bold text-gray-900 text-lg">{plan.tier}</h3>
+              <div className="mt-2 mb-4">
+                <span className="text-3xl font-bold text-gray-900">${plan.price}</span>
+                <span className="text-gray-400 text-sm ml-1">{plan.period}</span>
+              </div>
+              <ul className="space-y-2 mb-6">
+                {plan.features.map((f, fi) => (
+                  <li key={fi} className="flex items-start gap-2 text-sm text-gray-600">
+                    <CheckCircle size={14} className="text-teal-500 mt-0.5 shrink-0" />{f}
+                  </li>
+                ))}
+              </ul>
+              <button className={`w-full py-2.5 rounded-xl font-medium text-sm transition-colors ${plan.highlight ? "bg-teal-600 text-white hover:bg-teal-700" : "border border-gray-300 text-gray-700 hover:bg-gray-50"}`}>
+                {plan.cta}
+              </button>
+              {plan.installmentNote && <p className="text-center text-xs text-gray-400 mt-2">{plan.installmentNote}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="bg-gray-50 py-16">
+        <div className="max-w-3xl mx-auto px-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 text-center mb-8">Frequently Asked Questions</h2>
+          <div className="space-y-3">
+            {FAQ.map((item, i) => (
+              <div key={i} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors">
+                  <span className="font-medium text-gray-900 text-sm pr-4">{item.q}</span>
+                  {openFaq === i ? <ChevronUp size={18} className="text-gray-400 shrink-0" /> : <ChevronDown size={18} className="text-gray-400 shrink-0" />}
+                </button>
+                {openFaq === i && <div className="px-5 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-3">{item.a}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LEAD MAGNET / EMAIL CAPTURE */}
+      <section className="max-w-6xl mx-auto px-4 py-16">
+        <div className="bg-gradient-to-br from-teal-600 to-teal-700 rounded-2xl p-8 md:p-12 text-center text-white">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3">{LEAD_MAGNET.heading}</h2>
+          <p className="text-teal-100 max-w-lg mx-auto mb-6 text-sm">{LEAD_MAGNET.description}</p>
+          {showSuccess ? (
+            <div className="bg-white/20 rounded-xl p-4 max-w-md mx-auto">
+              <CheckCircle size={32} className="text-white mx-auto mb-2" />
+              <p className="font-medium">{LEAD_MAGNET.successMessage}</p>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+              <input type="email" placeholder="Your email address" value={email} onChange={e => setEmail(e.target.value)} className="flex-1 px-4 py-3 rounded-xl text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-teal-300" />
+              <button onClick={() => { if (email) setShowSuccess(true); }} className="bg-white text-teal-700 px-6 py-3 rounded-xl font-medium text-sm hover:bg-teal-50 transition-colors flex items-center justify-center gap-2">
+                <Mail size={16} /> {LEAD_MAGNET.buttonText}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-gray-900 text-gray-400 py-10">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex items-center gap-2 text-white">
+              <Heart size={18} className="text-teal-400" />
+              <span className="font-bold">{SITE.name}</span>
+            </div>
+            <div className="flex gap-6 text-sm">
+              <button onClick={() => scrollTo("modules")} className="hover:text-white transition-colors">Course</button>
+              <button onClick={() => scrollTo("pricing")} className="hover:text-white transition-colors">Pricing</button>
+              <button onClick={() => scrollTo("faq")} className="hover:text-white transition-colors">FAQ</button>
+              <span className="hover:text-white transition-colors cursor-pointer">Contact</span>
+              <span className="hover:text-white transition-colors cursor-pointer">Privacy</span>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-6 pt-6 text-center text-xs">{SITE.copyright}</div>
+        </div>
+      </footer>
+    </div>
+  );
+}
